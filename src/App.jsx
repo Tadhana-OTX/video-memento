@@ -440,8 +440,8 @@ export default function App() {
 
       {screen === "guest" && <section className="flow narrow">
         <button className="back" onClick={resetBooth}><ArrowLeft size={16}/> Back to welcome</button>
-        <span className="eyebrow">LET'S GET TO KNOW YOU</span><h1>First, who's<br/><em>sending the love?</em></h1>
-        <p className="lead">Tell us your name before you leave your message.</p>
+        <span className="eyebrow">{event.type === "reunion" ? "ROLL CALL · ST. JOHN CLASS OF 1996" : "LET'S GET TO KNOW YOU"}</span><h1>{event.type === "reunion" ? <>Oi! Who's this<br/><em>troublemaker?</em></> : <>First, who's<br/><em>sending the love?</em></>}</h1>
+        <p className="lead">{event.type === "reunion" ? "Name check, Johnnie. No aliases. We still remember everything." : "Tell us your name before you leave your message."}</p>
         <form onSubmit={(e) => { e.preventDefault(); if (guestName.trim()) setScreen("prompt"); }}>
           <label htmlFor="guestName">Your name</label><input id="guestName" autoFocus maxLength={80} placeholder="e.g. Alex Santos" value={guestName} onChange={(e) => setGuestName(e.target.value)}/>
           <button className="primary large" type="submit" disabled={!guestName.trim()}>Continue <ArrowRight size={18}/></button>
@@ -451,8 +451,8 @@ export default function App() {
 
       {screen === "prompt" && <section className="flow prompts">
         <button className="back" onClick={() => setScreen("guest")}><ArrowLeft size={16}/> Back</button>
-        <span className="eyebrow">{template.eyebrow.toUpperCase()}</span><h1>What would you<br/><em>like to share?</em></h1>
-        <p className="lead">Choose a prompt to get started, or simply speak from the heart.</p>
+        <span className="eyebrow">{template.eyebrow.toUpperCase()}</span><h1>{event.type === "reunion" ? <>Thirty years later.<br/><em>Spill the tea.</em></> : <>What would you<br/><em>like to share?</em></>}</h1>
+        <p className="lead">{event.type === "reunion" ? "Pick a question. Blame your classmates. Tell the story." : "Choose a prompt to get started, or simply speak from the heart."}</p>
         <div className="prompt-list">
           {template.questions.map((item, index) => <button key={item} className={question === item ? "prompt selected" : "prompt"} onClick={() => { setQuestion(item); setFreeSpeak(false); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{item}</b><i>{question === item && <Check size={16}/>}</i></button>)}
           <button className={freeSpeak ? "prompt selected" : "prompt"} onClick={() => { setQuestion(""); setFreeSpeak(true); }}><span><Heart size={15}/></span><b>I'll speak from the heart</b><i>{freeSpeak && <Check size={16}/>}</i></button>
@@ -462,7 +462,7 @@ export default function App() {
       </section>}
 
       {screen === "record" && <section className="record-page">
-        <span className="eyebrow">YOUR MOMENT, YOUR MESSAGE</span><h1>You're on <em>camera.</em></h1>
+        <span className="eyebrow">{event.type === "reunion" ? "THE JOHNNIES · ON THE RECORD" : "YOUR MOMENT, YOUR MESSAGE"}</span><h1>{event.type === "reunion" ? <>Go on, Johnnie.<br/><em>Own the moment.</em></> : <>You're on <em>camera.</em></>}</h1>
         <p className="record-question">{freeSpeak ? "Speak from the heart." : question}</p>
         <div className="camera-frame">
           <video ref={cameraRef} autoPlay muted playsInline/>
@@ -479,7 +479,7 @@ export default function App() {
       </section>}
 
       {screen === "preview" && <section className="flow preview">
-        <span className="eyebrow">LOOKING GOOD?</span><h1>Your message,<br/><em>captured.</em></h1><p className="lead">Review your greeting before sending it.</p>
+        <span className="eyebrow">{event.type === "reunion" ? "WELL, THAT HAPPENED" : "LOOKING GOOD?"}</span><h1>{event.type === "reunion" ? <>Still got it?<br/><em>Watch it back!</em></> : <>Your message,<br/><em>captured.</em></>}</h1><p className="lead">Review your greeting before sending it.</p>
         <div className="preview-video"><video src={videoUrl} controls playsInline/></div>
         <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="secondary" onClick={downloadPreview}><Download size={17}/> Download copy</button><button className="primary" onClick={submitGreeting} disabled={saving}>{saving ? "Saving recording…" : "Save my message"} <ArrowRight size={17}/></button></div>
         <p className="save-destination">{saveDirectoryName ? `Saving to: ${saveDirectoryName}` : "You will be asked to choose the event folder when saving."}</p>
@@ -489,7 +489,7 @@ export default function App() {
 
       {screen === "thanks" && <section className="thanks">
         <div className="thanks-icon"><Heart size={31}/></div><span className="eyebrow">A MEMORY TO KEEP</span><h1>Thank you for<br/><em>being part of their story.</em></h1>
-        <p>Your message has been added to this celebration's mementos.</p><div className="thanks-note">Your message is now part of their story.<br/>Thank you for making this moment memorable.</div>
+        <p>Your message has been added to this celebration's mementos.</p><div className="thanks-note">{event.type === "reunion" ? <>Some things may have changed,<br/>but clearly we still know how to have fun!</> : <>Your message is now part of their story.<br/>Thank you for making this moment memorable.</>}</div>
         <button className="primary large" onClick={resetBooth}>Next guest <ArrowRight size={18}/></button>
       </section>}
     </main>
