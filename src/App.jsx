@@ -138,6 +138,17 @@ export default function App() {
   const drawTitleCard = (ctx, closing = false) => {
     const w = 1280;
     const h = 720;
+    if (event.type === "reunion") {
+      ctx.fillStyle = "#f3ead5"; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.translate(640, 360); ctx.rotate(-0.025); ctx.strokeStyle = "#203650"; ctx.lineWidth = 7; ctx.strokeRect(-575, -305, 1150, 610); ctx.strokeStyle = "#b34f43"; ctx.lineWidth = 2; ctx.strokeRect(-558, -288, 1116, 576); ctx.restore();
+      ctx.textAlign = "center"; ctx.fillStyle = "#a34f42"; ctx.font = "700 20px 'DM Sans', sans-serif"; ctx.fillText(closing ? "THE JOHNNIES · ST. JOHN · CLASS OF 1996" : "A MESSAGE FROM THE JOHNNIES", w / 2, 135);
+      ctx.fillStyle = "#203650"; ctx.font = "700 68px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(closing ? "30 YEARS LATER..." : "THE JOHNNIES", w / 2, 250);
+      ctx.fillStyle = "#a34f42"; ctx.font = "italic 48px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(guestName.trim() || "A fellow Johnnie", w / 2, 335);
+      ctx.fillStyle = "#203650"; ctx.font = "600 25px 'DM Sans', sans-serif"; ctx.fillText(closing ? "Some things may have changed," : "FATHER SATURNINO URIOS UNIVERSITY", w / 2, 465);
+      ctx.fillStyle = "#a34f42"; ctx.font = "italic 30px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(closing ? "but clearly we still know how to have fun!" : "St. John · Class of 1996", w / 2, 515);
+      ctx.fillStyle = "#203650"; ctx.font = "700 17px 'DM Sans', sans-serif"; ctx.fillText("A LITTLE MISCHIEF", w / 2, 605); ctx.font = "500 12px 'DM Sans', sans-serif"; ctx.fillText("VIDEO MEMENTO · BY TADHANA", w / 2, 640);
+      return;
+    }
     ctx.fillStyle = "#f3eee4";
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = "#b49b73";
