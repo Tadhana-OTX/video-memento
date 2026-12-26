@@ -214,23 +214,23 @@ export default function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><span className="brand-icon"><Heart size={18}/></span><span><b>Video Memento</b><small>by Tadhana</small></span></button>
+      <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><span className="brand-wordmark"><span className="brand-video">VIDEO</span><span className="brand-memento">memento</span><span className="brand-byline">by Tadhana</span></span></button>
       <div className="top-actions"><span className="booth-label"><i/> EVENT BOOTH EXPERIENCE</span><button className="icon-btn" onClick={() => setAdminOpen(true)} aria-label="Event settings"><Settings2 size={18}/></button></div>
     </header>
 
     <main className="main">
       {screen === "welcome" && <section className="welcome">
         <div className="welcome-copy">
-          <span className="eyebrow"><Sparkles size={14}/> A DIGITAL KEEPSAKE EXPERIENCE</span>
-          <h1>Some moments deserve<br/><em>to be remembered.</em></h1>
-          <p>Some voices deserve to be kept. Leave a video message for</p>
+          <span className="eyebrow">A PERSONAL VIDEO GUESTBOOK</span>
+          <h1>Some moments<br/>are meant to <em>stay.</em></h1>
+          <p>A message in your own voice. A memory they can return to.</p>
           <h2>{event.hosts}</h2>
           <div className="event-meta">{event.title}{event.subtitle ? ` · ${event.subtitle}` : ""}</div>
           <button className="primary large" onClick={() => setScreen("guest")}>Leave a video message <ArrowRight size={18}/></button>
           <div className="reassurance"><ShieldCheck size={15}/> Your message is a gift they can revisit.</div>
         </div>
         <aside className="keepsake">
-          <span>A MOMENT TO KEEP</span><div className="keepsake-art"><Video size={42}/></div><div className="keepsake-line"/><strong>Capture.<br/>Preserve.<br/>Relive.</strong><small>VIDEO MEMENTO · BY TADHANA</small>
+          <div className="keepsake-top"><span>THE ART OF REMEMBERING</span><span>№ 01</span></div><div className="keepsake-photo"><div className="photo-mark">VM</div><span>A MOMENT, HELD IN TIME</span></div><div className="keepsake-bottom"><strong>For the moments<br/>that become <em>memories.</em></strong><span>VIDEO MEMENTO · BY TADHANA</span></div>
         </aside>
       </section>}
 
