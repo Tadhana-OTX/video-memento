@@ -458,7 +458,7 @@ export default function App() {
         <p className="lead">{event.type === "reunion" ? "Pick a question. Blame your classmates. Tell the story." : "Choose a prompt to get started, or simply speak from the heart."}</p>
         <div className="prompt-list">
           {template.questions.map((item, index) => <button key={item} className={question === item ? "prompt selected" : "prompt"} onClick={() => { setQuestion(item); setFreeSpeak(false); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{item}</b><i>{question === item && <Check size={16}/>}</i></button>)}
-          <button className={freeSpeak ? "prompt selected" : "prompt"} onClick={() => { setQuestion(""); setFreeSpeak(true); }}><span><Heart size={15}/></span><b>I'll speak from the heart</b><i>{freeSpeak && <Check size={16}/>}</i></button>
+          <button className={freeSpeak ? "prompt selected" : "prompt"} onClick={() => { setQuestion(""); setFreeSpeak(true); }}><span><Heart size={15}/></span><b>I'll speak freestyle</b><i>{freeSpeak && <Check size={16}/>}</i></button>
         </div>
         <button className="primary large" disabled={!question && !freeSpeak} onClick={openCamera}>Continue to camera <ArrowRight size={18}/></button>
         {cameraError && <p className="error">{cameraError}</p>}
