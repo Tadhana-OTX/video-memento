@@ -343,7 +343,8 @@ export default function App() {
     setSaveError("");
     const sequence = String(submissions.length + 1).padStart(3, "0");
     const guestSlug = guestName.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "guest";
-    const filename = `JW-${sequence}-${guestSlug}.webm`;
+    const eventPrefix = event.title.toLowerCase().includes("johnnie walkers") ? "JW" : "VM";
+    const filename = `${eventPrefix}-${sequence}-${guestSlug}.webm`;
     try {
       const saveMethod = await saveRecordingToDrive(blobRef.current, filename);
       const record = {
@@ -392,13 +393,16 @@ export default function App() {
   };
 
   const exportList = () => {
-    const blob = new Blob([JSON.stringify(submissions, null, 2)], { type: "application/json" });
+    const columns = ["filename", "guestName", "eventTitle", "prompt", "createdAt", "duration", "videoSize", "saveMethod"];
+    const quote = (value) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    const rows = [columns.join(","), ...submissions.map((item) => columns.map((key) => quote(item[key])).join(","))];
+    const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "video-memento-submissions.json";
+    a.download = "video-memento-guest-index.csv";
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
   return <div className="app-shell">
