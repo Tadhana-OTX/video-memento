@@ -52,11 +52,11 @@ export const EVENT_TEMPLATES = {
     eyebrow: "A message for your group",
     greeting: "Years may pass, but the memories stay. Leave yours here.",
     questions: [
-      "What's your most unforgettable memory with the Johnnie Walkers?",
-      "Who has always been the life of the reunion, and why?",
-      "What's one classic story that should never be forgotten?",
-      "If we could relive one Christmas together, which would it be?",
-      "What's your wish for the Johnnie Walkers in the years ahead?"
+      "What's one St. John classroom memory that still makes you laugh?",
+      "Who among the Johnnies was most likely to get into trouble?",
+      "What's one unforgettable moment from our Urios days?",
+      "If you could relive one day of high school, which day would it be?",
+      "What's your message to your fellow Johnnies, 30 years later?"
     ]
   }
 };
