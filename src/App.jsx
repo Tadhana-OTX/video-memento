@@ -32,6 +32,10 @@ export default function App() {
   const [eventHosts, setEventHosts] = useState(DEFAULT_EVENT.hosts);
   const [facingMode, setFacingMode] = useState("user");
   const [toast, setToast] = useState("");
+  const [recordStage, setRecordStage] = useState("ready");
+  const [saveDirectoryName, setSaveDirectoryName] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const cameraRef = useRef(null);
   const streamRef = useRef(null);
   const recorderRef = useRef(null);
@@ -39,6 +43,12 @@ export default function App() {
   const timerRef = useRef(null);
   const blobRef = useRef(null);
   const durationRef = useRef(0);
+  const canvasRef = useRef(null);
+  const canvasStreamRef = useRef(null);
+  const animationRef = useRef(null);
+  const stageTimeoutRef = useRef(null);
+  const stageRef = useRef("ready");
+  const directoryRef = useRef(null);
 
   const template = EVENT_TEMPLATES[event.type] || EVENT_TEMPLATES.wedding;
 
@@ -61,7 +71,10 @@ export default function App() {
 
   useEffect(() => () => {
     stopTimer();
+    if (stageTimeoutRef.current) window.clearTimeout(stageTimeoutRef.current);
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
     if (streamRef.current) streamRef.current.getTracks().forEach((track) => track.stop());
+    if (canvasStreamRef.current) canvasStreamRef.current.getTracks().forEach((track) => track.stop());
     if (videoUrl) URL.revokeObjectURL(videoUrl);
   }, [stopTimer, videoUrl]);
 
@@ -106,46 +119,207 @@ export default function App() {
     setScreen("welcome");
   };
 
-  const startRecording = () => {
-    if (!streamRef.current) return;
+  const chooseSaveFolder = async () => {
+    setSaveError("");
+    try {
+      if (!window.showDirectoryPicker) {
+        setSaveError("Direct folder saving is not available in this browser. Use Chrome or Edge on the booth computer.");
+        return;
+      }
+      const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+      directoryRef.current = handle;
+      setSaveDirectoryName(handle.name || "Selected event folder");
+      setToast("Event folder is ready for recordings.");
+    } catch (error) {
+      if (error.name !== "AbortError") setSaveError(error.message || "Could not access the selected folder.");
+    }
+  };
+
+  const drawTitleCard = (ctx, closing = false) => {
+    const w = 1280;
+    const h = 720;
+    ctx.fillStyle = "#f3eee4";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#b49b73";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, w - 96, h - 96);
+    ctx.strokeStyle = "#d4c5a9";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(62, 62, w - 124, h - 124);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8b7758";
+    ctx.font = "500 17px 'DM Sans', sans-serif";
+    ctx.fillText(closing ? "A MEMORY TO KEEP" : "A MESSAGE FROM", w / 2, 175);
+    ctx.fillStyle = "#22211e";
+    ctx.font = "500 57px 'Cormorant Garamond', Georgia, serif";
+    const title = event.title || "A Celebration to Remember";
+    ctx.fillText(title.length > 34 ? title.slice(0, 34) + "…" : title, w / 2, 275);
+    ctx.fillStyle = "#8b7758";
+    ctx.font = "italic 42px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(guestName.trim() || "A special guest", w / 2, 365);
+    ctx.strokeStyle = "#b49b73";
+    ctx.beginPath();
+    ctx.moveTo(500, 415);
+    ctx.lineTo(780, 415);
+    ctx.stroke();
+    ctx.fillStyle = "#383630";
+    ctx.font = "500 23px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(closing ? "Thank you for being part of this story." : "A little piece of this celebration, remembered.", w / 2, 485);
+    ctx.fillStyle = "#24231f";
+    ctx.font = "500 18px 'DM Sans', sans-serif";
+    ctx.fillText("VIDEO", w / 2, 575);
+    ctx.fillStyle = "#24231f";
+    ctx.font = "italic 48px 'Allura', cursive";
+    ctx.fillText("memento", w / 2, 617);
+    ctx.fillStyle = "#8b7758";
+    ctx.font = "500 13px 'DM Sans', sans-serif";
+    ctx.fillText("BY TADHANA", w / 2, 645);
+  };
+
+  const drawLiveFrame = (ctx, video, width, height) => {
+    if (video && video.readyState >= 2) {
+      const videoWidth = video.videoWidth || 1280;
+      const videoHeight = video.videoHeight || 720;
+      const scale = Math.max(width / videoWidth, height / videoHeight);
+      const sw = width / scale;
+      const sh = height / scale;
+      const sx = (videoWidth - sw) / 2;
+      const sy = (videoHeight - sh) / 2;
+      ctx.save();
+      ctx.translate(width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, width, height);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#292823";
+      ctx.fillRect(0, 0, width, height);
+    }
+    const gradient = ctx.createLinearGradient(0, height - 175, 0, height);
+    gradient.addColorStop(0, "rgba(18,17,15,0)");
+    gradient.addColorStop(1, "rgba(18,17,15,.78)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, height - 175, width, 175);
+    ctx.fillStyle = "#f3eee4";
+    ctx.textAlign = "left";
+    ctx.font = "500 15px 'DM Sans', sans-serif";
+    ctx.fillText((event.title || "A Celebration").toUpperCase().slice(0, 58), 55, 62);
+    ctx.fillStyle = "#f3eee4";
+    ctx.font = "italic 39px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(guestName.trim() || "A special guest", 55, height - 68);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#e4d2ae";
+    ctx.font = "italic 29px 'Allura', cursive";
+    ctx.fillText("video memento", width - 55, height - 65);
+    ctx.fillStyle = "#f3eee4";
+    ctx.font = "500 10px 'DM Sans', sans-serif";
+    ctx.fillText("BY TADHANA", width - 55, height - 43);
+  };
+
+  const saveRecordingToDrive = async (blob, filename) => {
+    if (!directoryRef.current && window.showDirectoryPicker) {
+      const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+      directoryRef.current = handle;
+      setSaveDirectoryName(handle.name || "Selected event folder");
+    }
+    if (directoryRef.current) {
+      const fileHandle = await directoryRef.current.getFileHandle(filename, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      return "folder";
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return "download";
+  };
+
+  const finishWithClosingCard = () => {
+    stopTimer();
+    if (recorderRef.current?.state !== "recording" || stageRef.current === "outro") return;
+    stageRef.current = "outro";
+    setRecordStage("outro");
+    if (stageTimeoutRef.current) window.clearTimeout(stageTimeoutRef.current);
+    stageTimeoutRef.current = window.setTimeout(() => {
+      if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+    }, 2600);
+  };
+
+  const startRecording = async () => {
+    if (!streamRef.current || !cameraRef.current) return;
     chunksRef.current = [];
     durationRef.current = 0;
     setSecondsLeft(MAX_SECONDS);
+    setCameraError("");
+    setSaveError("");
     try {
+      await document.fonts?.ready;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1280;
+      canvas.height = 720;
+      canvasRef.current = canvas;
+      const ctx = canvas.getContext("2d");
+      stageRef.current = "intro";
+      setRecordStage("intro");
+      const paint = () => {
+        if (stageRef.current === "intro") drawTitleCard(ctx, false);
+        else if (stageRef.current === "outro") drawTitleCard(ctx, true);
+        else drawLiveFrame(ctx, cameraRef.current, canvas.width, canvas.height);
+        animationRef.current = requestAnimationFrame(paint);
+      };
+      paint();
+
+      const canvasStream = canvas.captureStream(30);
+      canvasStreamRef.current = canvasStream;
+      const combinedStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...streamRef.current.getAudioTracks()
+      ]);
       const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
         .find((type) => MediaRecorder.isTypeSupported(type));
-      const recorder = new MediaRecorder(streamRef.current, mimeType ? { mimeType } : undefined);
+      const recorder = new MediaRecorder(combinedStream, mimeType ? { mimeType } : undefined);
       recorderRef.current = recorder;
       recorder.ondataavailable = (event) => { if (event.data?.size) chunksRef.current.push(event.data); };
       recorder.onstop = () => {
+        if (animationRef.current) cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+        if (canvasStreamRef.current) canvasStreamRef.current.getTracks().forEach((track) => track.stop());
+        canvasStreamRef.current = null;
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "video/webm" });
         blobRef.current = blob;
         setVideoUrl(URL.createObjectURL(blob));
         setRecording(false);
+        setRecordStage("ready");
         stopTimer();
         stopCamera();
         setScreen("preview");
       };
       recorder.start(250);
       setRecording(true);
-      timerRef.current = window.setInterval(() => {
-        durationRef.current += 1;
-        const remaining = Math.max(0, MAX_SECONDS - durationRef.current);
-        setSecondsLeft(remaining);
-        if (remaining === 0) {
-          stopTimer();
-          if (recorderRef.current?.state === "recording") recorderRef.current.stop();
-        }
-      }, 1000);
+      stageTimeoutRef.current = window.setTimeout(() => {
+        stageRef.current = "live";
+        setRecordStage("live");
+        durationRef.current = 0;
+        setSecondsLeft(MAX_SECONDS);
+        timerRef.current = window.setInterval(() => {
+          durationRef.current += 1;
+          const remaining = Math.max(0, MAX_SECONDS - durationRef.current);
+          setSecondsLeft(remaining);
+          if (remaining === 0) finishWithClosingCard();
+        }, 1000);
+      }, 2600);
     } catch (error) {
-      setCameraError(error.message || "Recording could not start in this browser.");
+      setCameraError(error.message || "Branded recording could not start in this browser.");
+      setRecording(false);
+      stageRef.current = "ready";
+      setRecordStage("ready");
     }
   };
 
-  const finishRecording = () => {
-    stopTimer();
-    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
-  };
+  const finishRecording = () => finishWithClosingCard();
 
   const retake = async () => {
     discardPreview();
@@ -163,26 +337,41 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const submitGreeting = () => {
-    if (!blobRef.current) return;
-    const record = {
-      id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
-      guestName: guestName.trim(),
-      eventTitle: event.title,
-      prompt: freeSpeak ? "A message from the heart" : question,
-      createdAt: new Date().toISOString(),
-      duration: durationRef.current,
-      videoSize: blobRef.current.size,
-      videoType: blobRef.current.type
-    };
-    const next = [record, ...submissions];
-    setSubmissions(next);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
-    discardPreview();
-    setGuestName("");
-    setQuestion("");
-    setFreeSpeak(false);
-    setScreen("thanks");
+  const submitGreeting = async () => {
+    if (!blobRef.current || saving) return;
+    setSaving(true);
+    setSaveError("");
+    const sequence = String(submissions.length + 1).padStart(3, "0");
+    const guestSlug = guestName.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "guest";
+    const filename = `JW-${sequence}-${guestSlug}.webm`;
+    try {
+      const saveMethod = await saveRecordingToDrive(blobRef.current, filename);
+      const record = {
+        id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
+        guestName: guestName.trim(),
+        eventTitle: event.title,
+        prompt: freeSpeak ? "A message from the heart" : question,
+        createdAt: new Date().toISOString(),
+        duration: durationRef.current,
+        videoSize: blobRef.current.size,
+        videoType: blobRef.current.type,
+        filename,
+        saveMethod
+      };
+      const next = [record, ...submissions];
+      setSubmissions(next);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+      discardPreview();
+      setGuestName("");
+      setQuestion("");
+      setFreeSpeak(false);
+      setScreen("thanks");
+    } catch (error) {
+      if (error.name === "AbortError") setSaveError("Folder selection was cancelled. Your recording is safe here; try again when ready.");
+      else setSaveError(error.message || "The recording could not be saved. Your preview is still available; please retry.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const saveVideoLocally = () => {
@@ -263,12 +452,12 @@ export default function App() {
         <div className="camera-frame">
           <video ref={cameraRef} autoPlay muted playsInline/>
           {!cameraReady && <div className="camera-placeholder"><Camera size={40}/><span>Preparing your camera…</span></div>}
-          <div className={recording ? "rec-indicator live" : "rec-indicator"}><i/>{recording ? "RECORDING" : "CAMERA READY"}</div>
+          <div className={recording ? "rec-indicator live" : "rec-indicator"}><i/>{recordStage === "intro" ? "YOUR MOMENT BEGINS" : recordStage === "outro" ? "SAVING YOUR MEMORY" : recording ? "RECORDING" : "CAMERA READY"}</div>
           <div className="timer"><Clock3 size={15}/><b>{timeLabel(secondsLeft)}</b><small>REMAINING</small></div>
           <button className="flip" disabled={recording} title="Switch camera" onClick={() => { setFacingMode((v) => v === "user" ? "environment" : "user"); openCamera(); }}><RotateCcw size={17}/></button>
         </div>
         <div className="record-controls">
-          {!recording ? <button className="record-btn" onClick={startRecording}><i/> Start recording</button> : <button className="stop-btn" onClick={finishRecording}><i/> Finish recording</button>}
+          {!recording ? <button className="record-btn" onClick={startRecording}><i/> Start recording</button> : <button className="stop-btn" onClick={finishRecording} disabled={recordStage === "outro"}><i/> {recordStage === "intro" ? "Preparing…" : recordStage === "outro" ? "Finishing…" : "Finish recording"}</button>}
           <p><Mic size={14}/> Up to 60 seconds · Please speak clearly</p>
         </div>
         {cameraError && <p className="error">{cameraError}</p>}
@@ -277,8 +466,10 @@ export default function App() {
       {screen === "preview" && <section className="flow preview">
         <span className="eyebrow">LOOKING GOOD?</span><h1>Your message,<br/><em>captured.</em></h1><p className="lead">Review your greeting before sending it.</p>
         <div className="preview-video"><video src={videoUrl} controls playsInline/></div>
-        <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="secondary" onClick={downloadPreview}><Download size={17}/> Download video</button><button className="primary" onClick={submitGreeting}>Submit my message <ArrowRight size={17}/></button></div>
-        <p className="reassurance"><ShieldCheck size={15}/> Your video is not submitted until you confirm.</p>
+        <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="secondary" onClick={downloadPreview}><Download size={17}/> Download copy</button><button className="primary" onClick={submitGreeting} disabled={saving}>{saving ? "Saving recording…" : "Save my message"} <ArrowRight size={17}/></button></div>
+        <p className="save-destination">{saveDirectoryName ? `Saving to: ${saveDirectoryName}` : "You will be asked to choose the event folder when saving."}</p>
+        {saveError && <p className="error">{saveError}</p>}
+        <p className="reassurance"><ShieldCheck size={15}/> Your branded video is saved to the event folder when you confirm.</p>
       </section>}
 
       {screen === "thanks" && <section className="thanks">
@@ -301,9 +492,14 @@ export default function App() {
           <div className="template-info"><b>{EVENT_TEMPLATES[eventType].label} question template</b><span>{EVENT_TEMPLATES[eventType].questions.length} guided prompts · 60-second recording limit</span></div>
           <button className="primary" type="submit">Save event settings <Check size={16}/></button>
         </form>
-        <div className="gallery-head"><div><span className="eyebrow">THIS BROWSER ONLY</span><h3>Submission log <b>{submissions.length}</b></h3></div><button className="secondary small" onClick={exportList} disabled={!submissions.length}><Download size={14}/> Export list</button></div>
-        <p className="prototype-note">Prototype limitation: video files are not uploaded to a server. Submission details are saved in this browser only; videos must be downloaded before leaving the preview screen.</p>
-        {submissions.length === 0 ? <div className="empty"><Image size={25}/><span>No messages have been submitted yet.</span></div> : <div className="submissions">{submissions.map((item) => <div className="submission" key={item.id}><div className="avatar">{item.guestName.slice(0,1).toUpperCase()}</div><div><b>{item.guestName}</b><small>{item.prompt} · {new Date(item.createdAt).toLocaleString()}</small></div><span>{item.duration}s</span></div>)}</div>}
+        <div className="storage-control">
+          <div><span className="eyebrow">LOCAL EVENT STORAGE</span><b>{saveDirectoryName || "No event folder selected"}</b><small>Choose the USB drive or event folder where guest videos will be saved.</small></div>
+          <button className="secondary small" type="button" onClick={chooseSaveFolder}><Download size={14}/> Choose folder</button>
+        </div>
+        {saveError && <p className="error">{saveError}</p>}
+        <div className="gallery-head"><div><span className="eyebrow">THIS DEVICE</span><h3>Saved messages <b>{submissions.length}</b></h3></div><button className="secondary small" onClick={exportList} disabled={!submissions.length}><Download size={14}/> Export index</button></div>
+        <p className="prototype-note">Videos are branded and saved locally. Keep the selected USB drive connected throughout the event. The guest index is stored in this browser; export it before closing the booth.</p>
+        {submissions.length === 0 ? <div className="empty"><Image size={25}/><span>No messages have been submitted yet.</span></div> : <div className="submissions">{submissions.map((item) => <div className="submission" key={item.id}><div className="avatar">{item.guestName.slice(0,1).toUpperCase()}</div><div><b>{item.guestName}</b><small>{item.filename || "Video file"} · {item.prompt} · {new Date(item.createdAt).toLocaleString()}</small></div><span>{item.duration}s</span></div>)}</div>}
         {submissions.length > 0 && <button className="clear-btn" onClick={() => { if (window.confirm("Clear the local submission log?")) { setSubmissions([]); localStorage.removeItem(STORAGE_KEY); } }}>Clear local submission log</button>}
       </section>
     </div>}
