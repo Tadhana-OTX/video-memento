@@ -461,7 +461,7 @@ export default function App() {
           <button className="flip" disabled={recording} title="Switch camera" onClick={() => { setFacingMode((v) => v === "user" ? "environment" : "user"); openCamera(); }}><RotateCcw size={17}/></button>
         </div>
         <div className="record-controls">
-          {!recording ? <button className="record-btn" onClick={startRecording}><i/> Start recording</button> : <button className="stop-btn" onClick={finishRecording} disabled={recordStage === "outro"}><i/> {recordStage === "intro" ? "Preparing…" : recordStage === "outro" ? "Finishing…" : "Finish recording"}</button>}
+          {!recording ? <button className="record-btn" onClick={startRecording}><i/> Start recording</button> : <button className="stop-btn" onClick={finishRecording} disabled={recordStage !== "live"}><i/> {recordStage === "intro" ? "Preparing…" : recordStage === "outro" ? "Finishing…" : "Finish recording"}</button>}
           <p><Mic size={14}/> Up to 60 seconds · Please speak clearly</p>
         </div>
         {cameraError && <p className="error">{cameraError}</p>}
