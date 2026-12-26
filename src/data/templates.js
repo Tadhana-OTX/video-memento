@@ -52,18 +52,18 @@ export const EVENT_TEMPLATES = {
     eyebrow: "A message for your group",
     greeting: "Years may pass, but the memories stay. Leave yours here.",
     questions: [
-      "What's one memory you'll never forget?",
-      "Who was the funniest person in your group?",
-      "What's something that hasn't changed about everyone?",
-      "What would you tell your younger selves?",
-      "What are you most grateful for about this group?"
+      "What's your most unforgettable memory with the Johnnie Walkers?",
+      "Who has always been the life of the reunion, and why?",
+      "What's one classic story that should never be forgotten?",
+      "If we could relive one Christmas together, which would it be?",
+      "What's your wish for the Johnnie Walkers in the years ahead?"
     ]
   }
 };
 
 export const DEFAULT_EVENT = {
-  title: "A Celebration of Love",
-  subtitle: "A wedding celebration",
-  hosts: "The Newlyweds",
-  type: "wedding"
+  title: "Johnnie Walkers Christmas Reunion",
+  subtitle: "A Christmas Reunion · December 27, 2026",
+  hosts: "The Johnnie Walkers",
+  type: "reunion"
 };
