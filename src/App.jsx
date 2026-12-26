@@ -1,0 +1,301 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Camera, Check, Clock3, Download, Heart, Image, Mic, RotateCcw, Settings2, ShieldCheck, Sparkles, Video, X } from "lucide-react";
+import { DEFAULT_EVENT, EVENT_TEMPLATES } from "./data/templates";
+
+const MAX_SECONDS = 60;
+const STORAGE_KEY = "video-memento-submissions-v1";
+
+function loadSubmissions() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function timeLabel(seconds) {
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+export default function App() {
+  const [screen, setScreen] = useState("welcome");
+  const [event, setEvent] = useState(DEFAULT_EVENT);
+  const [guestName, setGuestName] = useState("");
+  const [question, setQuestion] = useState("");
+  const [freeSpeak, setFreeSpeak] = useState(false);
+  const [cameraError, setCameraError] = useState("");
+  const [cameraReady, setCameraReady] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(MAX_SECONDS);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [submissions, setSubmissions] = useState(loadSubmissions);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [eventType, setEventType] = useState(DEFAULT_EVENT.type);
+  const [eventTitle, setEventTitle] = useState(DEFAULT_EVENT.title);
+  const [eventSubtitle, setEventSubtitle] = useState(DEFAULT_EVENT.subtitle);
+  const [eventHosts, setEventHosts] = useState(DEFAULT_EVENT.hosts);
+  const [facingMode, setFacingMode] = useState("user");
+  const [toast, setToast] = useState("");
+  const cameraRef = useRef(null);
+  const streamRef = useRef(null);
+  const recorderRef = useRef(null);
+  const chunksRef = useRef([]);
+  const timerRef = useRef(null);
+  const blobRef = useRef(null);
+  const durationRef = useRef(0);
+
+  const template = EVENT_TEMPLATES[event.type] || EVENT_TEMPLATES.wedding;
+
+  const stopTimer = useCallback(() => {
+    if (timerRef.current) window.clearInterval(timerRef.current);
+    timerRef.current = null;
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) streamRef.current.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    setCameraReady(false);
+  }, []);
+
+  const discardPreview = useCallback(() => {
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+    setVideoUrl("");
+    blobRef.current = null;
+  }, [videoUrl]);
+
+  useEffect(() => () => {
+    stopTimer();
+    if (streamRef.current) streamRef.current.getTracks().forEach((track) => track.stop());
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+  }, [stopTimer, videoUrl]);
+
+  useEffect(() => {
+    if (screen === "record" && cameraRef.current && streamRef.current && !videoUrl) {
+      cameraRef.current.srcObject = streamRef.current;
+      cameraRef.current.play().catch(() => {});
+    }
+  }, [screen, cameraReady, videoUrl]);
+
+  const openCamera = async () => {
+    setCameraError("");
+    stopCamera();
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("Camera access needs HTTPS or localhost. Please open this app on a secure connection.");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: { echoCancellation: true, noiseSuppression: true }
+      });
+      streamRef.current = stream;
+      setCameraReady(true);
+      setScreen("record");
+    } catch (error) {
+      setCameraError(error.name === "NotAllowedError"
+        ? "Camera or microphone permission was denied. Allow access in your browser settings and try again."
+        : (error.message || "We couldn't access the camera. Check your device and try again."));
+    }
+  };
+
+  const resetBooth = () => {
+    stopTimer();
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+    stopCamera();
+    discardPreview();
+    setGuestName("");
+    setQuestion("");
+    setFreeSpeak(false);
+    setSecondsLeft(MAX_SECONDS);
+    setCameraError("");
+    setScreen("welcome");
+  };
+
+  const startRecording = () => {
+    if (!streamRef.current) return;
+    chunksRef.current = [];
+    durationRef.current = 0;
+    setSecondsLeft(MAX_SECONDS);
+    try {
+      const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+        .find((type) => MediaRecorder.isTypeSupported(type));
+      const recorder = new MediaRecorder(streamRef.current, mimeType ? { mimeType } : undefined);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => { if (event.data?.size) chunksRef.current.push(event.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "video/webm" });
+        blobRef.current = blob;
+        setVideoUrl(URL.createObjectURL(blob));
+        setRecording(false);
+        stopTimer();
+        stopCamera();
+        setScreen("preview");
+      };
+      recorder.start(250);
+      setRecording(true);
+      timerRef.current = window.setInterval(() => {
+        durationRef.current += 1;
+        const remaining = Math.max(0, MAX_SECONDS - durationRef.current);
+        setSecondsLeft(remaining);
+        if (remaining === 0) {
+          stopTimer();
+          if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+        }
+      }, 1000);
+    } catch (error) {
+      setCameraError(error.message || "Recording could not start in this browser.");
+    }
+  };
+
+  const finishRecording = () => {
+    stopTimer();
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+  };
+
+  const retake = async () => {
+    discardPreview();
+    setSecondsLeft(MAX_SECONDS);
+    await openCamera();
+  };
+
+  const submitGreeting = () => {
+    if (!blobRef.current) return;
+    const record = {
+      id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
+      guestName: guestName.trim(),
+      eventTitle: event.title,
+      prompt: freeSpeak ? "A message from the heart" : question,
+      createdAt: new Date().toISOString(),
+      duration: durationRef.current,
+      videoSize: blobRef.current.size,
+      videoType: blobRef.current.type
+    };
+    const next = [record, ...submissions];
+    setSubmissions(next);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    discardPreview();
+    setGuestName("");
+    setQuestion("");
+    setFreeSpeak(false);
+    setScreen("thanks");
+  };
+
+  const saveVideoLocally = () => {
+    if (!blobRef.current) return;
+    const url = URL.createObjectURL(blobRef.current);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `video-memento-${guestName.trim().replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "greeting"}.webm`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const applyEvent = (e) => {
+    e.preventDefault();
+    setEvent({ type: eventType, title: eventTitle.trim() || DEFAULT_EVENT.title, subtitle: eventSubtitle.trim(), hosts: eventHosts.trim() || "Our Celebrant" });
+    setAdminOpen(false);
+    resetBooth();
+  };
+
+  const exportList = () => {
+    const blob = new Blob([JSON.stringify(submissions, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "video-memento-submissions.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return <div className="app-shell">
+    <header className="topbar">
+      <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><span className="brand-icon"><Heart size={18}/></span><span><b>Video Memento</b><small>by Tadhana</small></span></button>
+      <div className="top-actions"><span className="booth-label"><i/> EVENT BOOTH EXPERIENCE</span><button className="icon-btn" onClick={() => setAdminOpen(true)} aria-label="Event settings"><Settings2 size={18}/></button></div>
+    </header>
+
+    <main className="main">
+      {screen === "welcome" && <section className="welcome">
+        <div className="welcome-copy">
+          <span className="eyebrow"><Sparkles size={14}/> A DIGITAL KEEPSAKE EXPERIENCE</span>
+          <h1>Some moments deserve<br/><em>to be remembered.</em></h1>
+          <p>Some voices deserve to be kept. Leave a video message for</p>
+          <h2>{event.hosts}</h2>
+          <div className="event-meta">{event.title}{event.subtitle ? ` · ${event.subtitle}` : ""}</div>
+          <button className="primary large" onClick={() => setScreen("guest")}>Leave a video message <ArrowRight size={18}/></button>
+          <div className="reassurance"><ShieldCheck size={15}/> Your message is a gift they can revisit.</div>
+        </div>
+        <aside className="keepsake">
+          <span>A MOMENT TO KEEP</span><div className="keepsake-art"><Video size={42}/></div><div className="keepsake-line"/><strong>Capture.<br/>Preserve.<br/>Relive.</strong><small>VIDEO MEMENTO · BY TADHANA</small>
+        </aside>
+      </section>}
+
+      {screen === "guest" && <section className="flow narrow">
+        <button className="back" onClick={resetBooth}><ArrowLeft size={16}/> Back to welcome</button>
+        <span className="eyebrow">LET'S GET TO KNOW YOU</span><h1>First, who's<br/><em>sending the love?</em></h1>
+        <p className="lead">Tell us your name before you leave your message.</p>
+        <form onSubmit={(e) => { e.preventDefault(); if (guestName.trim()) setScreen("prompt"); }}>
+          <label htmlFor="guestName">Your name</label><input id="guestName" autoFocus maxLength={80} placeholder="e.g. Alex Santos" value={guestName} onChange={(e) => setGuestName(e.target.value)}/>
+          <button className="primary large" type="submit" disabled={!guestName.trim()}>Continue <ArrowRight size={18}/></button>
+        </form>
+        <p className="reassurance"><ShieldCheck size={15}/> Your name will be attached to your video greeting.</p>
+      </section>}
+
+      {screen === "prompt" && <section className="flow prompts">
+        <button className="back" onClick={() => setScreen("guest")}><ArrowLeft size={16}/> Back</button>
+        <span className="eyebrow">{template.eyebrow.toUpperCase()}</span><h1>What would you<br/><em>like to share?</em></h1>
+        <p className="lead">Choose a prompt to get started, or simply speak from the heart.</p>
+        <div className="prompt-list">
+          {template.questions.map((item, index) => <button key={item} className={question === item ? "prompt selected" : "prompt"} onClick={() => { setQuestion(item); setFreeSpeak(false); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{item}</b><i>{question === item && <Check size={16}/>}</i></button>)}
+          <button className={freeSpeak ? "prompt selected" : "prompt"} onClick={() => { setQuestion(""); setFreeSpeak(true); }}><span><Heart size={15}/></span><b>I'll speak from the heart</b><i>{freeSpeak && <Check size={16}/>}</i></button>
+        </div>
+        <button className="primary large" disabled={!question && !freeSpeak} onClick={openCamera}>Continue to camera <ArrowRight size={18}/></button>
+        {cameraError && <p className="error">{cameraError}</p>}
+      </section>}
+
+      {screen === "record" && <section className="record-page">
+        <span className="eyebrow">YOUR MOMENT, YOUR MESSAGE</span><h1>You're on <em>camera.</em></h1>
+        <p className="record-question">{freeSpeak ? "Speak from the heart." : question}</p>
+        <div className="camera-frame">
+          <video ref={cameraRef} autoPlay muted playsInline/>
+          {!cameraReady && <div className="camera-placeholder"><Camera size={40}/><span>Preparing your camera…</span></div>}
+          <div className={recording ? "rec-indicator live" : "rec-indicator"}><i/>{recording ? "RECORDING" : "CAMERA READY"}</div>
+          <div className="timer"><Clock3 size={15}/><b>{timeLabel(secondsLeft)}</b><small>REMAINING</small></div>
+          <button className="flip" disabled={recording} title="Switch camera" onClick={() => { setFacingMode((v) => v === "user" ? "environment" : "user"); openCamera(); }}><RotateCcw size={17}/></button>
+        </div>
+        <div className="record-controls">
+          {!recording ? <button className="record-btn" onClick={startRecording}><i/> Start recording</button> : <button className="stop-btn" onClick={finishRecording}><i/> Finish recording</button>}
+          <p><Mic size={14}/> Up to 60 seconds · Please speak clearly</p>
+        </div>
+        {cameraError && <p className="error">{cameraError}</p>}
+      </section>}
+
+      {screen === "preview" && <section className="flow preview">
+        <span className="eyebrow">LOOKING GOOD?</span><h1>Your message,<br/><em>captured.</em></h1><p className="lead">Review your greeting before sending it.</p>
+        <div className="preview-video"><video src={videoUrl} controls playsInline/></div>
+        <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="primary" onClick={submitGreeting}>Submit my message <ArrowRight size={17}/></button></div>
+        <p className="reassurance"><ShieldCheck size={15}/> Your video is not submitted until you confirm.</p>
+      </section>}
+
+      {screen === "thanks" && <section className="thanks">
+        <div className="thanks-icon"><Heart size={31}/></div><span className="eyebrow">A MEMORY TO KEEP</span><h1>Thank you for<br/><em>being part of their story.</em></h1>
+        <p>Your message has been added to this celebration's mementos.</p><div className="thanks-note">Your message is now part of their story.<br/>Thank you for making this moment memorable.</div>
+        <button className="primary large" onClick={resetBooth}>Next guest <ArrowRight size={18}/></button>
+      </section>}
+    </main>
+
+    <footer><span>VIDEO MEMENTO <i>BY TADHANA</i></span><span>CAPTURE · PRESERVE · RELIVE</span></footer>
+
+    {adminOpen && <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setAdminOpen(false); }}>
+      <section className="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div className="admin-head"><div><span className="eyebrow">BOOTH CONTROL</span><h2 id="adminTitle">Event settings</h2></div><button className="icon-btn" onClick={() => setAdminOpen(false)}><X size={19}/></button></div>
+        <form className="admin-form" onSubmit={applyEvent}>
+          <label>Event type<select value={eventType} onChange={(e) => setEventType(e.target.value)}>{Object.entries(EVENT_TEMPLATES).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}</select></label>
+          <label>Event title<input value={eventTitle} onChange={(e) => setEventTitle(e.target.value)}/></label>
+          <label>Celebrant / hosts<input value={eventHosts} onChange={(e) => setEventHosts(e.target.value)}/></label>
+          <label>Event description<input value={eventSubtitle} onChange={(e) => setEventSubtitle(e.target.value)}/></label>
+          <div className="template-info"><b>{EVENT_TEMPLATES[eventType].label} question template</b><span>{EVENT_TEMPLATES[eventType].questions.length} guided prompts · 60-second recording limit</span></div>
+          <button className="primary" type="submit">Save event settings <Check size={16}/></button>
+        </form>
+        <div className="gallery-head"><div><span className="eyebrow">THIS BROWSER ONLY</span><h3>Submission log <b>{submissions.length}</b></h3></div><button className="secondary small" onClick={exportList} disabled={!submissions.length}><Download size={14}/> Export list</button></div>
+        <p className="prototype-note">Prototype limitation: video files are not uploaded to a server. Submission details are saved in this browser only; videos must be downloaded before leaving the preview screen.</p>
+        {submissions.length === 0 ? <div className="empty"><Image size={25}/><span>No messages have been submitted yet.</span></div> : <div className="submissions">{submissions.map((item) => <div className="submission" key={item.id}><div className="avatar">{item.guestName.slice(0,1).toUpperCase()}</div><div><b>{item.guestName}</b><small>{item.prompt} · {new Date(item.createdAt).toLocaleString()}</small></div><span>{item.duration}s</span></div>)}</div>}
+        {submissions.length > 0 && <button className="clear-btn" onClick={() => { if (window.confirm("Clear the local submission log?")) { setSubmissions([]); localStorage.removeItem(STORAGE_KEY); } }}>Clear local submission log</button>}
+      </section>
+    </div>}
+  </div>;
+}
