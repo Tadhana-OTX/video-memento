@@ -182,3 +182,62 @@ footer i{font-style:normal;color:#6e6a62}
 .theme-reunion .thanks-note{border-color:#b34f43;color:#203650;background:#eee3cc}
 .theme-reunion footer{background:var(--paper);border-color:#cfc2a8;color:#766b58}
 @media(max-width:760px){.theme-reunion .keepsake{transform:rotate(-1deg)}}
+
+/* CLASS OF '96 — YEARBOOK COLLAGE / A LITTLE MISCHIEF */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&family=Special+Elite&display=swap');
+.theme-reunion{--ink:#172d4a;--paper:#f4e8ca;--line:#b8a98c;background-color:#f4e8ca;background-image:radial-gradient(#172d4a18 .8px,transparent .8px);background-size:8px 8px;font-family:'Space Grotesk',sans-serif}
+.theme-reunion .topbar{background:#f4e8caeF;border-bottom:2px solid #172d4a}
+.theme-reunion .brand-memento{font-family:'Permanent Marker',cursive;font-size:34px;transform:rotate(-5deg);color:#c14e3d}
+.theme-reunion .brand-video,.theme-reunion .brand-byline{color:#172d4a}
+.theme-reunion .booth-label{font-family:'Special Elite',serif;color:#172d4a}
+.theme-reunion .welcome{position:relative;isolation:isolate;background:transparent}
+.theme-reunion .welcome:before{content:"CLASS OF '96";position:absolute;z-index:-1;left:7%;top:9%;font:700 clamp(60px,10vw,150px)/.8 'Permanent Marker',cursive;color:#172d4a;opacity:.045;transform:rotate(-12deg);pointer-events:none}
+.theme-reunion .welcome-copy{position:relative}
+.theme-reunion .welcome-copy:after{content:"NO. 96  ✦  STILL ICONIC";display:inline-block;position:absolute;left:0;top:-36px;padding:7px 12px;background:#e7c65e;color:#172d4a;border:2px solid #172d4a;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:1.4px;transform:rotate(-3deg);box-shadow:3px 3px 0 #c14e3d}
+.theme-reunion .eyebrow{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:2px;color:#c14e3d}
+.theme-reunion .welcome h1,.theme-reunion .flow h1,.theme-reunion .record-page h1,.theme-reunion .thanks h1{font-family:'Permanent Marker',cursive;font-size:clamp(43px,5.2vw,72px);line-height:1.08;letter-spacing:-1.8px;color:#172d4a;text-shadow:3px 3px 0 #e7c65e;transform:rotate(-1.5deg);transform-origin:left center}
+.theme-reunion .welcome h1 em,.theme-reunion .flow h1 em,.theme-reunion .record-page h1 em,.theme-reunion .thanks h1 em{font-family:'Permanent Marker',cursive;color:#c14e3d;font-style:normal;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.theme-reunion .welcome-copy>p,.theme-reunion .lead{font-family:'Special Elite',serif;color:#4f4a40;font-size:13px}
+.theme-reunion .welcome h2{display:inline-block;padding:5px 10px;background:#172d4a;color:#f4e8ca;font:700 24px 'Space Grotesk',sans-serif;transform:rotate(1deg)}
+.theme-reunion .event-meta{font-family:'Special Elite',serif;color:#645a4a}
+.theme-reunion .primary{font-family:'Space Grotesk',sans-serif;font-weight:700;border:2px solid #172d4a;background:#e7c65e;padding:14px 18px;box-shadow:4px 4px 0 #c14e3d;transform:rotate(-1deg);color:#172d4a}
+.theme-reunion .primary:hover:not(:disabled){background:#c14e3d;color:#fff;border-color:#172d4a;transform:translate(2px,2px) rotate(1deg);box-shadow:2px 2px 0 #172d4a}
+.theme-reunion .reassurance{font-family:'Special Elite',serif;color:#645a4a}
+.theme-reunion .keepsake{position:relative;width:min(350px,100%);min-height:455px;padding:20px;background:#fff9e9;border:2px solid #172d4a;box-shadow:10px 10px 0 #c14e3d,17px 17px 0 #e7c65e;transform:rotate(3deg)}
+.theme-reunion .keepsake:after{content:"";position:absolute;top:-13px;left:37%;width:100px;height:25px;background:#e7c65eaa;border:1px solid #c5a94e;transform:rotate(-7deg)}
+.theme-reunion .keepsake-top{font-family:'Special Elite',serif;color:#172d4a}
+.theme-reunion .keepsake-photo{background:repeating-linear-gradient(135deg,#e9d9b7 0 11px,#f4e8ca 11px 22px);border:2px dashed #c14e3d}
+.theme-reunion .photo-mark{font:400 100px 'Permanent Marker',cursive;color:#172d4a;transform:rotate(-9deg);text-shadow:4px 4px 0 #e7c65e}
+.theme-reunion .keepsake-photo>span{font:700 8px 'Space Grotesk',sans-serif;color:#c14e3d;letter-spacing:2px}
+.theme-reunion .keepsake-bottom strong{font:400 28px/1.05 'Permanent Marker',cursive;color:#172d4a}
+.theme-reunion .keepsake-bottom strong em{font:400 26px 'Permanent Marker',cursive;color:#c14e3d}
+.theme-reunion .keepsake-bottom>span{font:10px 'Special Elite',serif;color:#645a4a}
+.theme-reunion .flow input{font-family:'Special Elite',serif;font-size:17px;border-bottom:2px dashed #172d4a}
+.theme-reunion .flow label{font-family:'Space Grotesk',sans-serif;color:#c14e3d}
+.theme-reunion .prompt-list{border-top:2px solid #172d4a}
+.theme-reunion .prompt{border-bottom:2px dashed #b8a98c;color:#172d4a}
+.theme-reunion .prompt:nth-child(odd){transform:rotate(-.4deg)}
+.theme-reunion .prompt:nth-child(even){transform:rotate(.4deg)}
+.theme-reunion .prompt b{font-family:'Special Elite',serif;font-size:14px}
+.theme-reunion .prompt>span{font:700 17px 'Permanent Marker',cursive;color:#c14e3d}
+.theme-reunion .prompt:hover,.theme-reunion .prompt.selected{background:#e7c65e;color:#172d4a}
+.theme-reunion .prompt.selected{box-shadow:5px 4px 0 #c14e3d}
+.theme-reunion .record-page h1{font-size:54px}
+.theme-reunion .camera-frame{border:5px solid #172d4a;box-shadow:8px 8px 0 #c14e3d;transform:rotate(-.5deg)}
+.theme-reunion .record-btn,.theme-reunion .stop-btn{font:700 11px 'Space Grotesk',sans-serif;border:2px solid #172d4a;box-shadow:4px 4px 0 #c14e3d}
+.theme-reunion .record-btn{background:#172d4a;color:#fff9e9}
+.theme-reunion .stop-btn{background:#e7c65e;color:#172d4a}
+.theme-reunion .thanks-icon{border:3px dashed #c14e3d;color:#172d4a}
+.theme-reunion .thanks-note{font:20px 'Permanent Marker',cursive;color:#172d4a;background:#e7c65e;border:2px dashed #172d4a;transform:rotate(-1deg)}
+.theme-reunion footer{background:#f4e8ca;border-top:2px solid #172d4a;color:#172d4a;font-family:'Space Grotesk',sans-serif;font-weight:700}
+.theme-reunion footer i{color:#c14e3d}
+.theme-reunion .back{font-family:'Special Elite',serif;color:#c14e3d}
+.theme-reunion .admin-panel{background:#f4e8ca}
+.theme-reunion .admin-head h2,.theme-reunion .gallery-head h3{font-family:'Permanent Marker',cursive;color:#172d4a}
+@media(max-width:760px){
+ .theme-reunion .welcome{padding-top:75px}
+ .theme-reunion .welcome-copy:after{top:-43px;font-size:9px}
+ .theme-reunion .welcome h1{font-size:49px}
+ .theme-reunion .keepsake{margin-top:48px;transform:rotate(2deg)}
+ .theme-reunion .flow h1{font-size:48px}
+}
