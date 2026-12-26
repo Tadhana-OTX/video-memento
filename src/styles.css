@@ -167,3 +167,18 @@ footer i{font-style:normal;color:#6e6a62}
 .storage-control b{font:500 18px 'Cormorant Garamond',serif;color:var(--ink);overflow-wrap:anywhere}
 .storage-control small{font-size:10px;line-height:1.6;color:#8c887f;max-width:290px}
 @media(max-width:520px){.storage-control{align-items:flex-start;flex-direction:column}.storage-control .secondary{align-self:flex-start}.save-destination{line-height:1.6}}
+
+/* Johnnie Walkers · A Little Mischief · Class of 1996 */
+.theme-reunion{--ink:#203650;--paper:#f4ecd9;--line:#cfc2a8;background:var(--paper)}
+.theme-reunion .topbar,.theme-reunion .welcome{background:var(--paper);border-color:#cfc2a8}
+.theme-reunion .brand-memento,.theme-reunion .eyebrow{color:#a34f42}
+.theme-reunion .welcome h1,.theme-reunion .flow h1,.theme-reunion .record-page h1,.theme-reunion .thanks h1{color:#203650}
+.theme-reunion .welcome h1 em,.theme-reunion .flow h1 em,.theme-reunion .record-page h1 em,.theme-reunion .thanks h1 em{color:#b34f43}
+.theme-reunion .keepsake{background:#e9dfca;border:2px solid #203650;box-shadow:8px 9px 0 #b34f43;transform:rotate(-2deg)}
+.theme-reunion .keepsake-photo{background:repeating-linear-gradient(135deg,#d7c8aa,#d7c8aa 12px,#e3d7c1 12px,#e3d7c1 24px);border:1px solid #b34f43}
+.theme-reunion .photo-mark,.theme-reunion .keepsake-bottom strong{color:#203650}
+.theme-reunion .prompt.selected{background:#e8dcc4;box-shadow:inset 4px 0 #b34f43}
+.theme-reunion .record-btn{background:#203650;border-color:#203650}
+.theme-reunion .thanks-note{border-color:#b34f43;color:#203650;background:#eee3cc}
+.theme-reunion footer{background:var(--paper);border-color:#cfc2a8;color:#766b58}
+@media(max-width:760px){.theme-reunion .keepsake{transform:rotate(-1deg)}}
