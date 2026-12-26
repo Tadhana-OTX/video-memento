@@ -405,7 +405,7 @@ export default function App() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
-  return <div className="app-shell">
+  return <div className={`app-shell ${event.type === "reunion" ? "theme-reunion" : ""}`}>
     <header className="topbar">
       <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><span className="brand-wordmark"><span className="brand-video">VIDEO</span><span className="brand-memento">memento</span><span className="brand-byline">by Tadhana</span></span></button>
       <div className="top-actions"><span className="booth-label"><i/> EVENT BOOTH EXPERIENCE</span><button className="icon-btn" onClick={() => setAdminOpen(true)} aria-label="Event settings"><Settings2 size={18}/></button></div>
@@ -414,16 +414,16 @@ export default function App() {
     <main className="main">
       {screen === "welcome" && <section className="welcome">
         <div className="welcome-copy">
-          <span className="eyebrow">A PERSONAL VIDEO GUESTBOOK</span>
-          <h1>Some moments<br/>are meant to <em>stay.</em></h1>
-          <p>A message in your own voice. A memory they can return to.</p>
-          <h2>{event.hosts}</h2>
+          <span className="eyebrow">{event.type === "reunion" ? "FATHER SATURNINO URIOS UNIVERSITY · CLASS OF 1996" : "A PERSONAL VIDEO GUESTBOOK"}</span>
+          <h1>{event.type === "reunion" ? <>Once a Johnnie,<br/>always a <em>Johnnie!</em></> : <>Some moments<br/>are meant to <em>stay.</em></>}</h1>
+          <p>{event.type === "reunion" ? "Thirty years, countless stories. Come on, Johnnie—leave us a memory!" : "A message in your own voice. A memory they can return to."}</p>
+          <h2>{event.type === "reunion" ? "The Johnnies · St. John" : event.hosts}</h2>
           <div className="event-meta">{event.title}{event.subtitle ? ` · ${event.subtitle}` : ""}</div>
-          <button className="primary large" onClick={() => setScreen("guest")}>Leave a video message <ArrowRight size={18}/></button>
+          <button className="primary large" onClick={() => setScreen("guest")}>{event.type === "reunion" ? "Leave a Johnnie memory" : "Leave a video message"} <ArrowRight size={18}/></button>
           <div className="reassurance"><ShieldCheck size={15}/> Your message is a gift they can revisit.</div>
         </div>
         <aside className="keepsake">
-          <div className="keepsake-top"><span>THE ART OF REMEMBERING</span><span>№ 01</span></div><div className="keepsake-photo"><div className="photo-mark">VM</div><span>A MOMENT, HELD IN TIME</span></div><div className="keepsake-bottom"><strong>For the moments<br/>that become <em>memories.</em></strong><span>VIDEO MEMENTO · BY TADHANA</span></div>
+          <div className="keepsake-top"><span>THE ART OF REMEMBERING</span><span>№ 01</span></div><div className="keepsake-photo"><div className="photo-mark">{event.type === "reunion" ? "JW" : "VM"}</div><span>{event.type === "reunion" ? "ST. JOHN · URIANS FOREVER" : "A MOMENT, HELD IN TIME"}</span></div><div className="keepsake-bottom"><strong>{event.type === "reunion" ? <>30 years later.<br/><em>Still up to no good.</em></> : <>For the moments<br/>that become <em>memories.</em></>}</strong><span>VIDEO MEMENTO · BY TADHANA</span></div>
         </aside>
       </section>}
 
