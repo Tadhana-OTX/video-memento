@@ -139,14 +139,17 @@ export default function App() {
     const w = 1280;
     const h = 720;
     if (event.type === "reunion") {
-      ctx.fillStyle = "#f3ead5"; ctx.fillRect(0, 0, w, h);
-      ctx.save(); ctx.translate(640, 360); ctx.rotate(-0.025); ctx.strokeStyle = "#203650"; ctx.lineWidth = 7; ctx.strokeRect(-575, -305, 1150, 610); ctx.strokeStyle = "#b34f43"; ctx.lineWidth = 2; ctx.strokeRect(-558, -288, 1116, 576); ctx.restore();
-      ctx.textAlign = "center"; ctx.fillStyle = "#a34f42"; ctx.font = "700 20px 'DM Sans', sans-serif"; ctx.fillText(closing ? "THE JOHNNIES · ST. JOHN · CLASS OF 1996" : "A MESSAGE FROM THE JOHNNIES", w / 2, 135);
-      ctx.fillStyle = "#203650"; ctx.font = "700 68px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(closing ? "30 YEARS LATER..." : "THE JOHNNIES", w / 2, 250);
-      ctx.fillStyle = "#a34f42"; ctx.font = "italic 48px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(guestName.trim() || "A fellow Johnnie", w / 2, 335);
-      ctx.fillStyle = "#203650"; ctx.font = "600 25px 'DM Sans', sans-serif"; ctx.fillText(closing ? "Some things may have changed," : "FATHER SATURNINO URIOS UNIVERSITY", w / 2, 465);
-      ctx.fillStyle = "#a34f42"; ctx.font = "italic 30px 'Cormorant Garamond', Georgia, serif"; ctx.fillText(closing ? "but clearly we still know how to have fun!" : "St. John · Class of 1996", w / 2, 515);
-      ctx.fillStyle = "#203650"; ctx.font = "700 17px 'DM Sans', sans-serif"; ctx.fillText("A LITTLE MISCHIEF", w / 2, 605); ctx.font = "500 12px 'DM Sans', sans-serif"; ctx.fillText("VIDEO MEMENTO · BY TADHANA", w / 2, 640);
+      ctx.fillStyle = "#f4e8ca"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#e7c65e"; ctx.save(); ctx.translate(640,360); ctx.rotate(-0.08); ctx.fillRect(-590,-330,1180,660); ctx.restore();
+      ctx.fillStyle = "#fff9e9"; ctx.save(); ctx.translate(640,360); ctx.rotate(0.025); ctx.fillRect(-565,-300,1130,600); ctx.strokeStyle="#172d4a"; ctx.lineWidth=8; ctx.strokeRect(-565,-300,1130,600); ctx.restore();
+      ctx.textAlign="center"; ctx.fillStyle="#c14e3d"; ctx.font="700 23px 'DM Sans',sans-serif"; ctx.fillText(closing ? "THE JOHNNIES · ST. JOHN · CLASS OF 1996" : "FATHER SATURNINO URIOS UNIVERSITY",640,145);
+      ctx.save(); ctx.translate(640,275); ctx.rotate(-0.045); ctx.fillStyle="#172d4a"; ctx.font="700 90px 'DM Sans',sans-serif"; ctx.fillText(closing ? "30 YEARS LATER..." : "THE JOHNNIES",0,0); ctx.restore();
+      ctx.save(); ctx.translate(640,370); ctx.rotate(0.035); ctx.fillStyle="#c14e3d"; ctx.font="italic 56px 'Cormorant Garamond',serif"; ctx.fillText(guestName.trim() || "A fellow Johnnie",0,0); ctx.restore();
+      ctx.fillStyle="#172d4a"; ctx.font="700 25px 'DM Sans',sans-serif"; ctx.fillText(closing ? "Some things may have changed," : "ST. JOHN · CLASS OF 1996",640,490);
+      ctx.fillStyle="#c14e3d"; ctx.font="italic 34px 'Cormorant Garamond',serif"; ctx.fillText(closing ? "but clearly we still know how to have fun!" : "A LITTLE MISCHIEF · A LOT OF MEMORIES",640,540);
+      ctx.save(); ctx.translate(250,590); ctx.rotate(-0.12); ctx.fillStyle="#e7c65e"; ctx.fillRect(-115,-25,230,48); ctx.fillStyle="#172d4a"; ctx.font="700 19px 'DM Sans',sans-serif"; ctx.fillText("STILL ICONIC",0,8); ctx.restore();
+      ctx.save(); ctx.translate(1000,590); ctx.rotate(0.1); ctx.fillStyle="#c14e3d"; ctx.font="700 25px 'DM Sans',sans-serif"; ctx.fillText("✦ URIANS FOREVER ✦",0,0); ctx.restore();
+      ctx.fillStyle="#172d4a"; ctx.font="700 13px 'DM Sans',sans-serif"; ctx.fillText("VIDEO MEMENTO · BY TADHANA",640,655);
       return;
     }
     ctx.fillStyle = "#f3eee4";
