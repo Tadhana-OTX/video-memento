@@ -153,6 +153,16 @@ export default function App() {
     await openCamera();
   };
 
+  const downloadPreview = () => {
+    if (!blobRef.current) return;
+    const url = URL.createObjectURL(blobRef.current);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `video-memento-${guestName.trim().replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "greeting"}.webm`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const submitGreeting = () => {
     if (!blobRef.current) return;
     const record = {
@@ -267,7 +277,7 @@ export default function App() {
       {screen === "preview" && <section className="flow preview">
         <span className="eyebrow">LOOKING GOOD?</span><h1>Your message,<br/><em>captured.</em></h1><p className="lead">Review your greeting before sending it.</p>
         <div className="preview-video"><video src={videoUrl} controls playsInline/></div>
-        <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="primary" onClick={submitGreeting}>Submit my message <ArrowRight size={17}/></button></div>
+        <div className="preview-actions"><button className="secondary" onClick={retake}><RotateCcw size={17}/> Record again</button><button className="secondary" onClick={downloadPreview}><Download size={17}/> Download video</button><button className="primary" onClick={submitGreeting}>Submit my message <ArrowRight size={17}/></button></div>
         <p className="reassurance"><ShieldCheck size={15}/> Your video is not submitted until you confirm.</p>
       </section>}
 
