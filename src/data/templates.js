@@ -52,11 +52,11 @@ export const EVENT_TEMPLATES = {
     eyebrow: "A message for your group",
     greeting: "Years may pass, but the memories stay. Leave yours here.",
     questions: [
-      "What's one St. John classroom memory that still makes you laugh?",
-      "Who among the Johnnies was most likely to get into trouble?",
-      "What's one unforgettable moment from our Urios days?",
-      "If you could relive one day of high school, which day would it be?",
-      "What's your message to your fellow Johnnies, 30 years later?"
+      "What's one high school memory that still makes you laugh to this day?",
+      "Describe our class in one word—and tell us why.",
+      "If you could go back in time, what's one high school moment you'd want to relive?",
+      "What's your message to your fellow Johnnies, 30 years later?",
+      "Do you think we're the best batch ever? Tell us why!"
     ]
   }
 };
