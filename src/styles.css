@@ -241,3 +241,78 @@ footer i{font-style:normal;color:#6e6a62}
  .theme-reunion .keepsake{margin-top:48px;transform:rotate(2deg)}
  .theme-reunion .flow h1{font-size:48px}
 }
+
+/* Teleprompter readability — large booth-distance prompt typography */
+.prompt-list .prompt{
+  min-height:88px;
+  padding:20px 22px;
+  gap:18px;
+  align-items:center;
+}
+.prompt-list .prompt b{
+  font-size:clamp(20px,2vw,27px);
+  line-height:1.28;
+  font-weight:600;
+}
+.prompt-list .prompt>span{
+  min-width:38px;
+  font-size:clamp(20px,2vw,25px);
+}
+.prompt-list .prompt>i{width:28px;height:28px;flex:0 0 28px}
+.record-question{
+  width:min(100%,1000px);
+  margin:18px auto 24px;
+  padding:24px 30px;
+  font-size:clamp(25px,3vw,40px);
+  line-height:1.25;
+  font-weight:600;
+  text-align:center;
+  color:var(--ink,#172d4a);
+  background:#fff9e9;
+  border:3px solid currentColor;
+  box-shadow:7px 7px 0 #c14e3d;
+  position:relative;
+  z-index:1;
+}
+.record-question:before{
+  content:"YOUR QUESTION";
+  display:block;
+  margin-bottom:10px;
+  font:700 11px 'Space Grotesk',sans-serif;
+  letter-spacing:2px;
+  color:#c14e3d;
+}
+.theme-reunion .record-question{
+  font-family:'Special Elite',serif;
+  background:#fff9e9;
+  color:#172d4a;
+  border:3px solid #172d4a;
+  box-shadow:8px 8px 0 #c14e3d,13px 13px 0 #e7c65e;
+  transform:rotate(-.4deg);
+}
+.theme-reunion .prompt-list .prompt{
+  min-height:96px;
+  padding:20px 22px;
+  background:#fff9e9;
+  border:2px dashed #b8a98c;
+}
+.theme-reunion .prompt-list .prompt b{
+  font-family:'Special Elite',serif;
+  font-size:clamp(21px,2.1vw,29px);
+  line-height:1.25;
+  letter-spacing:-.3px;
+}
+.theme-reunion .prompt-list .prompt>span{
+  font-family:'Permanent Marker',cursive;
+  font-size:25px;
+}
+.theme-reunion .prompt-list .prompt.selected{
+  background:#e7c65e;
+  border:2px solid #172d4a;
+}
+@media(max-width:760px){
+  .prompt-list .prompt{min-height:76px;padding:16px 14px;gap:12px}
+  .prompt-list .prompt b{font-size:19px;line-height:1.25}
+  .record-question{font-size:24px;padding:20px 16px;margin:14px auto 20px}
+  .theme-reunion .prompt-list .prompt b{font-size:19px}
+}
