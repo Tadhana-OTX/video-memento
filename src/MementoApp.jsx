@@ -570,7 +570,7 @@ export default function MementoApp() {
             <p className="body-copy compact-copy">Your video is ready. Happy with it?</p>
             <div className="preview-frame"><video src={previewUrl} controls playsInline /></div>
             <div className="bottom-actions preview-actions">
-              <button className="secondary-button" onClick={retake} disabled={saving}><RotateCcw size={17} /> RETAKE</button>
+              <button className="secondary-button" onClick={retake} disabled={saving || Boolean(pendingSubmissionRef.current)}><RotateCcw size={17} /> RETAKE</button>
               <button className="action-button" onClick={submitMemento} disabled={saving}>
                 {saving ? <><span className="button-spinner" /> UPLOADING…</> : <>SEND MY MEMENTO <UploadCloud size={18} /></>}
               </button>
