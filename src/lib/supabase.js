@@ -1,4 +1,4 @@
-const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || "https://ltslsyoulxfqjghkaxrg.supabase.co").replace(/\\/$/, "");
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || "https://ltslsyoulxfqjghkaxrg.supabase.co").replace(/\/$/, "");
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_NkJ5ZS-RVtEsRnOjXp5s8w_JyFYiOq-";
 
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY);
