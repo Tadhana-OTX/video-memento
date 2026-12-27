@@ -500,3 +500,84 @@ footer i{font-style:normal;color:#6e6a62}
   .theme-reunion .record-question{font-size:23px;padding:18px 14px}
   .theme-reunion .camera-frame{aspect-ratio:3/4}
 }
+
+
+/* TYPOGRAPHY CORRECTION — match the supplied Canva artwork */
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@400;500;600;700;800;900&family=VT323&display=swap');
+
+.theme-reunion,
+.theme-reunion button,
+.theme-reunion input,
+.theme-reunion select{
+  font-family:'Montserrat',sans-serif;
+}
+.theme-reunion .brand-video,
+.theme-reunion .brand-byline,
+.theme-reunion .booth-label,
+.theme-reunion .eyebrow,
+.theme-reunion .welcome-copy>p,
+.theme-reunion .event-meta,
+.theme-reunion .flow label,
+.theme-reunion .lead,
+.theme-reunion .reassurance,
+.theme-reunion .back,
+.theme-reunion .record-controls p,
+.theme-reunion footer,
+.theme-reunion .admin-form label,
+.theme-reunion .template-info span{
+  font-family:'Montserrat',sans-serif;
+}
+.theme-reunion .welcome h1,
+.theme-reunion .flow h1,
+.theme-reunion .record-page h1,
+.theme-reunion .thanks h1{
+  font-family:'Bowlby One SC',sans-serif;
+  font-weight:400;
+  letter-spacing:-1.5px;
+  text-transform:uppercase;
+  text-shadow:none;
+  transform:none;
+}
+.theme-reunion .welcome h1 em,
+.theme-reunion .flow h1 em,
+.theme-reunion .record-page h1 em,
+.theme-reunion .thanks h1 em{
+  font-family:'Bowlby One SC',sans-serif;
+  font-style:normal;
+  font-weight:400;
+  text-decoration:none;
+  color:#861b4b;
+}
+.theme-reunion .eyebrow,
+.theme-reunion .welcome h2,
+.theme-reunion .event-meta,
+.theme-reunion .primary,
+.theme-reunion .secondary,
+.theme-reunion .record-btn,
+.theme-reunion .stop-btn,
+.theme-reunion .prompt-list .prompt>span,
+.theme-reunion .prompt-list .prompt b,
+.theme-reunion .record-question:before{
+  font-family:'Montserrat',sans-serif;
+}
+.theme-reunion .welcome h2{font-weight:800;text-transform:uppercase;letter-spacing:.2px}
+.theme-reunion .eyebrow{font-weight:800;letter-spacing:1.5px}
+.theme-reunion .prompt-list .prompt b{font-weight:700}
+.theme-reunion .lead,
+.theme-reunion .welcome-copy>p,
+.theme-reunion .event-meta,
+.theme-reunion .reassurance{font-weight:500}
+.theme-reunion .record-question{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-.5px}
+.theme-reunion .thanks-note{font-family:'Montserrat',sans-serif;font-weight:800}
+.theme-reunion .brand-memento{font-family:'Bowlby One SC',sans-serif;font-size:24px;letter-spacing:-1px}
+.theme-reunion .admin-head h2,
+.theme-reunion .gallery-head h3{font-family:'Bowlby One SC',sans-serif;font-weight:400}
+.theme-reunion .pixel-label,
+.theme-reunion .welcome .primary{font-family:'VT323',monospace}
+.theme-reunion .welcome .primary{font-size:26px;letter-spacing:0;text-transform:none;font-weight:400}
+@media(max-width:760px){
+  .theme-reunion .welcome h1,
+  .theme-reunion .flow h1,
+  .theme-reunion .record-page h1,
+  .theme-reunion .thanks h1{letter-spacing:-.8px}
+}
