@@ -388,7 +388,7 @@ export default function MementoApp() {
           guest_name: guestName.trim(),
           prompt_id: freeSpeak ? null : selectedPrompt?.id || null,
           storage_path: storagePath,
-          mime_type: blobRef.current.type || "video/webm",
+          mime_type: (blobRef.current.type || "video/webm").split(";")[0],
           file_size_bytes: blobRef.current.size,
           duration_seconds: Math.max(1, Math.min(maxSeconds, Math.round(elapsedRef.current))),
           consent: true,
