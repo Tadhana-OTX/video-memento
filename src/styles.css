@@ -316,3 +316,187 @@ footer i{font-style:normal;color:#6e6a62}
   .record-question{font-size:24px;padding:20px 16px;margin:14px auto 20px}
   .theme-reunion .prompt-list .prompt b{font-size:19px}
 }
+
+
+/* JOHNNIE @ 30 — continuation of the supplied Canva welcome-screen art direction.
+   Warm peach grid, maroon display type, coral framing and cream pixel-inspired controls. */
+.theme-reunion{
+  --ink:#861b4b;
+  --paper:#f8c27f;
+  --line:#d95759;
+  --reunion-peach:#efa56d;
+  --reunion-light:#ffd09a;
+  --reunion-cream:#fff4df;
+  --reunion-maroon:#861b4b;
+  --reunion-coral:#d95759;
+  color:var(--reunion-maroon);
+  background-color:var(--reunion-peach);
+  background-image:
+    linear-gradient(to right, transparent calc(100% - 9px), #ffd09a calc(100% - 9px)),
+    linear-gradient(to bottom, transparent calc(100% - 9px), #ffd09a calc(100% - 9px));
+  background-size:175px 140px;
+}
+.theme-reunion .topbar{
+  background:#efa56df2;
+  border-bottom:7px solid var(--reunion-coral);
+  color:var(--reunion-maroon);
+}
+.theme-reunion .brand-video,.theme-reunion .brand-byline{color:var(--reunion-maroon)}
+.theme-reunion .brand-memento{color:var(--reunion-maroon);font-family:'Permanent Marker',cursive;font-size:31px;letter-spacing:-1.5px}
+.theme-reunion .booth-label{color:var(--reunion-maroon);font-family:'Space Grotesk',sans-serif;font-weight:700}
+.theme-reunion .icon-btn{border:2px solid var(--reunion-maroon);border-radius:0;color:var(--reunion-maroon);background:var(--reunion-cream);box-shadow:3px 3px 0 var(--reunion-coral)}
+.theme-reunion .main{background:transparent}
+.theme-reunion .flow,
+.theme-reunion .record-page,
+.theme-reunion .thanks{
+  position:relative;
+  isolation:isolate;
+  width:min(900px,calc(100% - 44px));
+  margin:36px auto;
+  padding:clamp(28px,5vw,58px);
+  background:var(--reunion-light);
+  border:7px solid var(--reunion-coral);
+  border-radius:34px;
+  box-shadow:10px 10px 0 var(--reunion-maroon);
+}
+.theme-reunion .flow:before,
+.theme-reunion .record-page:before,
+.theme-reunion .thanks:before{
+  content:"✦  JOHNNIE @ 30  ✦";
+  position:absolute;
+  top:-22px;
+  left:34px;
+  padding:7px 15px;
+  color:var(--reunion-cream);
+  background:var(--reunion-maroon);
+  border:3px solid var(--reunion-light);
+  font:700 11px 'Space Grotesk',sans-serif;
+  letter-spacing:1.5px;
+  transform:rotate(-2deg);
+  z-index:2;
+}
+.theme-reunion .flow.narrow{max-width:760px}
+.theme-reunion .eyebrow{font:700 11px 'Space Grotesk',sans-serif;color:var(--reunion-maroon);letter-spacing:2px}
+.theme-reunion .flow h1,
+.theme-reunion .record-page h1,
+.theme-reunion .thanks h1{
+  color:var(--reunion-maroon);
+  font:700 clamp(38px,5vw,65px)/1.02 'Permanent Marker',cursive;
+  letter-spacing:-1.4px;
+  text-shadow:3px 3px 0 #f5dc9a;
+  transform:rotate(-1deg);
+}
+.theme-reunion .flow h1 em,
+.theme-reunion .record-page h1 em,
+.theme-reunion .thanks h1 em{
+  color:var(--reunion-coral);
+  font-style:normal;
+  text-decoration:underline;
+  text-decoration-thickness:4px;
+  text-underline-offset:6px;
+}
+.theme-reunion .lead,
+.theme-reunion .flow>p,
+.theme-reunion .record-controls p{
+  color:#6e2946;
+  font:16px/1.55 'Special Elite',serif;
+}
+.theme-reunion .back{color:var(--reunion-maroon);font:700 12px 'Space Grotesk',sans-serif}
+.theme-reunion .flow label{color:var(--reunion-maroon);font:700 12px 'Space Grotesk',sans-serif;letter-spacing:1px}
+.theme-reunion .flow input{
+  color:var(--reunion-maroon);
+  background:var(--reunion-cream);
+  border:3px solid var(--reunion-maroon);
+  border-radius:0;
+  padding:17px 16px;
+  font:22px 'Special Elite',serif;
+  box-shadow:5px 5px 0 var(--reunion-coral);
+}
+.theme-reunion .flow input::placeholder{color:#b77a78}
+.theme-reunion .primary{
+  color:var(--reunion-maroon);
+  background:var(--reunion-cream);
+  border:3px solid var(--reunion-maroon);
+  border-radius:0;
+  padding:14px 20px;
+  font:700 13px 'Space Grotesk',sans-serif;
+  letter-spacing:.8px;
+  box-shadow:5px 5px 0 var(--reunion-coral);
+  transform:translate(0,0);
+}
+.theme-reunion .primary:hover:not(:disabled){color:var(--reunion-cream);background:var(--reunion-maroon);border-color:var(--reunion-maroon);box-shadow:2px 2px 0 var(--reunion-coral);transform:translate(3px,3px)}
+.theme-reunion .reassurance{color:#74344d;font:13px 'Special Elite',serif}
+.theme-reunion .prompt-list{border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 28px}
+.theme-reunion .prompt-list .prompt{
+  min-height:132px;
+  display:grid;
+  grid-template-columns:34px 1fr 22px;
+  gap:10px;
+  padding:18px;
+  background:var(--reunion-cream);
+  border:3px solid var(--reunion-maroon);
+  border-radius:0;
+  color:var(--reunion-maroon);
+  box-shadow:5px 5px 0 var(--reunion-coral);
+  transform:none;
+}
+.theme-reunion .prompt-list .prompt:nth-child(3n){background:#ffe1a7}
+.theme-reunion .prompt-list .prompt:hover,
+.theme-reunion .prompt-list .prompt.selected{
+  background:#f6d76e;
+  border-style:solid;
+  box-shadow:3px 3px 0 var(--reunion-maroon);
+  transform:translate(2px,2px) rotate(-.4deg);
+}
+.theme-reunion .prompt-list .prompt>span{color:var(--reunion-coral);font:700 20px 'Permanent Marker',cursive}
+.theme-reunion .prompt-list .prompt b{color:var(--reunion-maroon);font:20px/1.3 'Special Elite',serif;letter-spacing:0}
+.theme-reunion .prompt-list .prompt i{color:var(--reunion-maroon)}
+.theme-reunion .record-page{max-width:1050px;text-align:center}
+.theme-reunion .record-page h1{transform:none;text-align:center}
+.theme-reunion .record-question{
+  max-width:900px;
+  color:var(--reunion-maroon);
+  background:var(--reunion-cream);
+  border:4px solid var(--reunion-maroon);
+  border-radius:0;
+  box-shadow:7px 7px 0 var(--reunion-coral);
+  font:clamp(23px,3vw,36px)/1.25 'Special Elite',serif;
+}
+.theme-reunion .record-question:before{color:var(--reunion-coral);font:700 11px 'Space Grotesk',sans-serif}
+.theme-reunion .camera-frame{border:7px solid var(--reunion-maroon);border-radius:0;box-shadow:9px 9px 0 var(--reunion-coral);transform:none}
+.theme-reunion .rec-indicator,.theme-reunion .timer{border:2px solid var(--reunion-cream);border-radius:0;background:var(--reunion-maroon);font-family:'Space Grotesk',sans-serif}
+.theme-reunion .record-btn,.theme-reunion .stop-btn{
+  border:3px solid var(--reunion-maroon);
+  border-radius:0;
+  font:700 13px 'Space Grotesk',sans-serif;
+  box-shadow:5px 5px 0 var(--reunion-coral);
+}
+.theme-reunion .record-btn{background:var(--reunion-maroon);color:var(--reunion-cream)}
+.theme-reunion .stop-btn{background:#f6d76e;color:var(--reunion-maroon)}
+.theme-reunion .preview-video{border:6px solid var(--reunion-maroon);border-radius:0;padding:5px;box-shadow:8px 8px 0 var(--reunion-coral)}
+.theme-reunion .secondary{
+  color:var(--reunion-maroon);
+  border:2px solid var(--reunion-maroon);
+  background:var(--reunion-cream);
+  padding:13px 16px;
+  box-shadow:3px 3px 0 var(--reunion-coral);
+  font:700 11px 'Space Grotesk',sans-serif;
+}
+.theme-reunion .thanks{text-align:center}
+.theme-reunion .thanks-icon{border:3px solid var(--reunion-maroon);border-radius:0;background:#f6d76e;color:var(--reunion-maroon)}
+.theme-reunion .thanks-note{border:3px dashed var(--reunion-maroon);background:#f6d76e;color:var(--reunion-maroon);font:22px/1.4 'Permanent Marker',cursive;box-shadow:5px 5px 0 var(--reunion-coral)}
+.theme-reunion footer{background:var(--reunion-peach);border-top:7px solid var(--reunion-coral);color:var(--reunion-maroon);font:700 9px 'Space Grotesk',sans-serif}
+.theme-reunion footer i{color:var(--reunion-maroon)}
+.theme-reunion .admin-panel{background:var(--reunion-light);color:var(--reunion-maroon)}
+.theme-reunion .admin-head h2,.theme-reunion .gallery-head h3{font-family:'Permanent Marker',cursive;color:var(--reunion-maroon)}
+.theme-reunion .admin-form input,.theme-reunion .admin-form select{background:var(--reunion-cream);border:2px solid var(--reunion-maroon);padding:12px}
+.theme-reunion .template-info{background:var(--reunion-cream);border:2px dashed var(--reunion-maroon);padding:15px}
+@media(max-width:760px){
+  .theme-reunion .flow,.theme-reunion .record-page,.theme-reunion .thanks{width:calc(100% - 30px);margin:28px auto;padding:30px 20px;border-width:5px;box-shadow:6px 6px 0 var(--reunion-maroon)}
+  .theme-reunion .flow:before,.theme-reunion .record-page:before,.theme-reunion .thanks:before{left:15px;font-size:9px}
+  .theme-reunion .prompt-list{grid-template-columns:1fr;gap:12px}
+  .theme-reunion .prompt-list .prompt{min-height:94px;padding:15px}
+  .theme-reunion .prompt-list .prompt b{font-size:19px}
+  .theme-reunion .record-question{font-size:23px;padding:18px 14px}
+  .theme-reunion .camera-frame{aspect-ratio:3/4}
+}
