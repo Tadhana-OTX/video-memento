@@ -148,21 +148,21 @@ export default function App() {
       ctx.fillStyle = "#f8c27f"; ctx.fillRect(140, 140, 1000, 445);
       ctx.strokeStyle = "#d95759"; ctx.lineWidth = 8; ctx.strokeRect(140, 140, 1000, 445);
       ctx.textAlign = "center";
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 22px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 22px 'Montserrat',sans-serif";
       ctx.fillText(closing ? "THE JOHNNIES · ST. JOHN · CLASS OF 1996" : "FATHER SATURNINO URIOS UNIVERSITY", 640, 205);
       ctx.save(); ctx.translate(640, 300); ctx.rotate(-0.035);
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 76px 'Permanent Marker',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 76px 'Bowlby One SC',sans-serif";
       ctx.fillText(closing ? "JOHNNIE @ 30!" : "JOHNNIE @ 30!", 0, 0); ctx.restore();
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 27px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 27px 'Montserrat',sans-serif";
       ctx.fillText(closing ? (guestName.trim() || "A fellow Johnnie") : "ONCE A JOHNNIE, ALWAYS A JOHNNIE!", 640, 365);
-      ctx.fillStyle = "#861b4b"; ctx.font = "500 22px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "500 22px 'Montserrat',sans-serif";
       ctx.fillText(closing ? "Some things may have changed," : "ST. JOHN · CLASS OF 1996 · CHRISTMAS REUNION", 640, 445);
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 25px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 25px 'Montserrat',sans-serif";
       ctx.fillText(closing ? "but clearly we still know how to have fun!" : "DECEMBER 27, 2026", 640, 490);
       ctx.fillStyle = "#fff8e9"; ctx.fillRect(390, 520, 500, 48);
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 19px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 19px 'Montserrat',sans-serif";
       ctx.fillText(closing ? "A LITTLE MISCHIEF · A LOT OF MEMORIES" : "VIDEO MEMENTO · BY TADHANA", 640, 551);
-      ctx.fillStyle = "#861b4b"; ctx.font = "700 18px 'Space Grotesk',sans-serif";
+      ctx.fillStyle = "#861b4b"; ctx.font = "700 18px 'Montserrat',sans-serif";
       ctx.fillText(closing ? "URIANS FOREVER" : "LEAVE A JOHNNIE MEMORY", 640, 650);
       return;
     }
