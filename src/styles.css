@@ -581,3 +581,32 @@ footer i{font-style:normal;color:#6e6a62}
   .theme-reunion .record-page h1,
   .theme-reunion .thanks h1{letter-spacing:-.8px}
 }
+
+
+/* Official Video Memento logo asset */
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:auto;
+  max-width:min(340px,58vw);
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.brand-logo{
+  display:block;
+  width:clamp(190px,24vw,285px);
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+}
+.theme-reunion .brand{background:transparent;border:0;box-shadow:none;transform:none}
+.theme-reunion .brand:hover{background:transparent;box-shadow:none;transform:none}
+.theme-reunion .brand-logo{filter:none}
+@media(max-width:760px){
+  .brand{max-width:54vw}
+  .brand-logo{width:clamp(150px,42vw,220px)}
+}
