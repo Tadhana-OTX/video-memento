@@ -72,10 +72,11 @@ export async function uploadMementoVideo(blob, eventId, submissionId) {
   const extension = blob.type.includes("mp4") ? "mp4" : "webm";
   const storagePath = `${eventId}/${submissionId}.${extension}`;
   const encodedPath = storagePath.split("/").map(encodeURIComponent).join("/");
+  const contentType = (blob.type || (extension === "mp4" ? "video/mp4" : "video/webm")).split(";")[0];
   await request(`/storage/v1/object/memento-videos/${encodedPath}`, {
     method: "POST",
     headers: {
-      "Content-Type": blob.type || (extension === "mp4" ? "video/mp4" : "video/webm"),
+      "Content-Type": contentType,
       "x-upsert": "false",
     },
     body: blob,
