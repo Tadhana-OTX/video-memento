@@ -435,7 +435,7 @@ export default function App() {
 
   return <div className={`app-shell ${event.type === "reunion" ? "theme-reunion" : ""}`}>
     <header className="topbar">
-      <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><span className="brand-wordmark"><span className="brand-video">VIDEO</span><span className="brand-memento">memento</span><span className="brand-byline">by Tadhana</span></span></button>
+      <button className="brand" onClick={resetBooth} aria-label="Return to welcome"><img className="brand-logo" src="/video-memento-logo.png" alt="Video Memento by Tadhana"/></button>
       <div className="top-actions"><span className="booth-label"><i/> EVENT BOOTH EXPERIENCE</span><button className="icon-btn" onClick={() => setAdminOpen(true)} aria-label="Event settings"><Settings2 size={18}/></button></div>
     </header>
 
