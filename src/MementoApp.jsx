@@ -160,6 +160,10 @@ export default function MementoApp() {
         audio: { echoCancellation: true, noiseSuppression: true },
       });
       streamRef.current = stream;
+      if (cameraRef.current) {
+        cameraRef.current.srcObject = stream;
+        cameraRef.current.play().catch(() => {});
+      }
       setCameraReady(true);
       setScreen("record");
     } catch (error) {
