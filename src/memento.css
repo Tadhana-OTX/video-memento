@@ -466,3 +466,9 @@ h1 em { color: var(--coral); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Keep the progress strip inside the viewport budget on phone screens. */
+.memento-main { display: flex; flex-direction: column; }
+.memento-screen { flex: 1 0 auto; min-height: calc(100% - 25px); }
+.centered-screen { min-height: 100%; }
