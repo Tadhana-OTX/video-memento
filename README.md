@@ -1,41 +1,70 @@
-# Video Memento by Tadhana
+# My Video Memento by Tadhana
 
-A booth-based video guestbook. The Johnnie Walkers Christmas Reunion is the first celebration-edition pilot.
+A mobile-first, 90s-retro video guestbook. The first cloud-enabled pilot is configured for the Johnnie Walkers Christmas Reunion.
+
+## What this MVP includes
+
+- Mobile-first guest flow designed for typical 360–430 px phone screens.
+- Event-specific loading through a QR-friendly URL parameter.
+- Guest name, recording consent, and event prompts loaded from Supabase.
+- Front/rear camera selection and microphone capture.
+- Portrait video output with Johnnie @ 30 opening card, guest-name lower third, and closing card.
+- 60 seconds of speaking time, with title cards outside the speaking timer.
+- Preview and retake before submission.
+- Upload to the private `memento-videos` bucket, followed by submission metadata in `memento_submissions`.
+- Clear confirmation that the organizer reviews the collection before anything is shared.
 
 ## Run locally
 
 Requires Node.js 18 or newer.
+
+1. Copy `.env.example` to `.env.local`.
+2. Install dependencies and start Vite:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the Vite URL and allow camera and microphone access. Camera and folder access require HTTPS or localhost.
+Open the Vite URL on the same device and allow camera and microphone access.
 
-## Pilot features
+Camera access requires HTTPS or localhost. To test on actual phones, deploy the app to an HTTPS host such as Vercel, then open the event URL on the phone.
 
-- Johnnie Walkers Christmas Reunion event configuration and reunion prompts
-- Guest name and guided prompt selection
-- Branded video opening card, guest-name lower third, discreet watermark, and closing card
-- 60 seconds of guest speaking time; title cards are additional
-- Camera and microphone recording with video preview and retakes
-- Local save to a user-selected event folder using the File System Access API in supported browsers
-- Download fallback for browsers without folder access
-- Local submission index and export
+## Johnnies pilot link
 
-## Local storage notes
+Use this query parameter with the deployed app URL:
 
-For the booth, use current Chrome or Edge on a laptop/desktop, open the app over HTTPS, connect the event USB drive or external SSD, then open Booth Control and choose the event folder. Keep the drive connected during the event.
+```
+?event=johnnies-christmas-reunion
+```
 
-The browser asks for folder access. Each confirmed video is written as a WebM file into that folder. If direct folder access is unavailable, the app downloads the file and the operator must move it into the event folder manually.
+Example format:
 
-The browser's local submission index stores metadata only. It is not a backup of the videos. Export the index before closing the booth. Do not remove the drive while a save is in progress. Keep a second backup copy after the event.
+```
+https://YOUR-DEPLOYED-APP-URL/?event=johnnies-christmas-reunion
+```
 
-## Recording format
+The event record is seeded in Supabase as a live event with five reunion prompts and a 60-second speaking limit.
 
-The branded recorder currently exports WebM using the browser MediaRecorder API. MP4 export can be added in a later version. Test playback on the intended client devices before handing over the drive.
+## Supabase configuration
+
+The frontend uses the project's publishable key only. Never put a Supabase `service_role` key or secret key in this app, a Vite environment variable, or any browser code.
+
+Required environment variables:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+The videos are stored in the private `memento-videos` bucket. Guests cannot browse or download other submissions. Each successful upload creates a pending submission record for the event team.
+
+## Important pilot limitations
+
+- This is the guest-facing recording and submission MVP. The authenticated operator review dashboard and client-review workflow are not part of this build yet.
+- The client-facing gallery is not public and must not be enabled until the event organizer has reviewed the collection.
+- Use a reliable Wi-Fi connection and keep a separate event-day fallback recording device available.
+- Test at least one complete upload on the actual phone models and network that will be used at the event before inviting guests.
+- A browser tab must remain open until the upload and submission confirmation finish.
 
 ## Privacy
 
-Record only with guests' knowledge and consent. The event operator should explain how recordings will be used and who will receive the drive.
+Guests must actively consent before proceeding. Videos remain in private storage and are not made public by this app. The event organizer receives the collection for review before any release or sharing.
